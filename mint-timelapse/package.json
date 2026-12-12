@@ -1,0 +1,13 @@
+{
+  "name": "mint-timelapse",
+  "private": true,
+  "scripts": {
+    "layers": "node layers.cjs && node maps.cjs",
+    "preview": "npm run layers && node render.cjs test 7.5 21 39.8 44.4 67.3 83.3 90.6 95",
+    "render": "npm run layers && node sound.cjs && node render.cjs && ffmpeg -v error -y -i video.mp4 -f f32le -ar 48000 -ac 2 -i sound.f32 -c:v copy -af volume=-4dB -c:a aac -b:a 160k -movflags +faststart -metadata title=\"薄荷星光 · 白底板绘延时\" rebuilt.mp4"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "svg-path-properties": "^2.2.0"
+  }
+}

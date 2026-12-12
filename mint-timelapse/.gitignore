@@ -1,0 +1,10 @@
+node_modules/
+*.raw
+*.f32
+/ink.png
+/flat.png
+/shade.png
+/detail.png
+/test.png
+/video.mp4
+/rebuilt.mp4
